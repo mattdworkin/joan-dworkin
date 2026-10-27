@@ -1,0 +1,11 @@
+// Cloudflare hosting settings. Every push to the main branch on GitHub
+// is picked up by Cloudflare (Workers Builds) and published automatically.
+// Only the public/ folder is put on the internet.
+{
+  "name": "joan-dworkin",
+  "compatibility_date": "2026-10-27",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
