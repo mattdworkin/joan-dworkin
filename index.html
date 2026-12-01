@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Joan Dworkin — Art Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FDFBF6;
+    --surface:#FFFFFF;
+    --surface-2:#F6F1E7;
+    --ink:#211D17;
+    --muted:#625A4E;
+    --line:#E3DACA;
+    --accent:#9A3B26;
+    --accent-ink:#FFFFFF;
+    --accent-soft:#FDF0E9;
+    --sage:#2F4A3C;
+    --sage-soft:#EAF0EB;
+    --wall:#FDFBF6;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(33,29,23,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171512;
+      --surface:#23201B;
+      --surface-2:#2A2721;
+      --ink:#F4EFE6;
+      --muted:#C9C0AF;
+      --line:#3A362E;
+      --accent:#E79A7A;
+      --accent-ink:#23130C;
+      --accent-soft:#3A2620;
+      --sage:#A8C3B2;
+      --sage-soft:#26362D;
+      --wall:#171512;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Source Sans 3", system-ui, -apple-system, Segoe UI, sans-serif;
+    font-size:19px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:"EB Garamond", Georgia, serif; line-height:1.08; font-weight:600}
+  a{color:var(--accent)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .hero{padding:56px 0 8px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+  .eyebrow{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+  .hero h1{font-size:clamp(52px,9vw,88px);margin:0 0 8px;letter-spacing:-.01em}
+  .hero .tagline{font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:clamp(24px,3.4vw,32px);color:var(--muted);margin:0 0 20px}
+  .hero .lede{font-size:20px;max-width:560px;margin:0 0 26px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:13px 22px;font-weight:700;font-size:18px;text-decoration:none;border:2px solid transparent;min-height:52px}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .portrait-frame{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow)}
+  .portrait-placeholder{aspect-ratio:4/5;border-radius:14px;background:var(--surface-2);border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px}
+  .monogram{width:96px;height:96px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-family:"EB Garamond",serif;font-size:38px;font-weight:700}
+  .portrait-placeholder strong{font-size:19px}
+  .portrait-placeholder span{color:var(--muted);font-size:16px;max-width:260px}
+  .caption{font-size:15px;color:var(--muted);text-align:center;margin:12px 4px 2px}
+  .section{padding:48px 0 8px}
+  .section-head{margin-bottom:8px}
+  .section h2{font-size:clamp(36px,5vw,48px);margin:0}
+  .section .intro{color:var(--muted);max-width:680px;margin:8px 0 0;font-size:18.5px}
+  .wall{background:var(--wall);border:1px solid var(--line);border-radius:24px;padding:22px;margin-top:18px}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .art-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .art-media{position:relative;background:var(--surface-2)}
+  .art-media img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:3/2}
+  .art-media.portrait img{aspect-ratio:4/3}
+  .badge{position:absolute;top:12px;left:12px;background:rgba(20,17,12,.86);color:#FFF8EC;font-size:13.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
+  .art-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .art-body h3{font-size:27px;margin:0}
+  .art-meta{color:var(--muted);font-size:16.5px;margin:0}
+  .art-note{font-size:16.5px;margin:4px 0 0;color:var(--muted)}
+  .about-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-top:18px;max-width:760px}
+  .about-card h3{font-size:26px;margin:0 0 10px}
+  .about-card p{font-size:18px;margin:0 0 14px}
+  .about-card p:last-child{margin-bottom:0}
+  .placeholder-text{color:var(--muted)}
+  .placeholder-text em{color:var(--ink)}
+  footer{padding:48px 0 54px;color:var(--muted);font-size:16px}
+  footer .wrap{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr}
+    .gallery{grid-template-columns:1fr}
+    .portrait-frame{max-width:420px}
+    .wall{padding:14px}
+    body{font-size:18.5px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Artist Portfolio · New York City</p>
+      <h1>Joan Dworkin</h1>
+      <p class="tagline">Paintings</p>
+      <p class="lede">A collection of paintings — landscapes, gardens, city scenes, and still lifes.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#gallery">See the paintings ↓</a>
+        <a class="btn btn-ghost" href="#about">About the artist</a>
+      </div>
+    </div>
+    <figure class="portrait-frame" style="margin:0">
+      <div class="portrait-placeholder">
+        <div class="monogram" aria-hidden="true">JD</div>
+        <strong>Joan Dworkin</strong>
+        <span>New York City</span>
+      </div>
+      <figcaption class="caption">Portrait coming soon</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="gallery" aria-labelledby="gallery-h">
+    <div class="section-head">
+      <h2 id="gallery-h">The Gallery</h2>
+      <p class="intro">Selected works. The paintings shown here are placeholders while Joan's original works are being photographed for the site.</p>
+    </div>
+
+    <div class="wall">
+      <div class="gallery">
+
+        <article class="art-card">
+          <div class="art-media">
+            <img src="assets/coastal-light.webp" alt="Placeholder painting: an impressionist coastal shoreline at golden hour with soft waves and a peach sky" />
+            <span class="badge">Placeholder painting</span>
+          </div>
+          <div class="art-body">
+            <h3>Coastal Light</h3>
+            <p class="art-meta">Oil on canvas</p>
+            <p class="art-note">A calm seascape at golden hour.</p>
+          </div>
+        </article>
+
+        <article class="art-card">
+          <div class="art-media">
+            <img src="assets/garden-bloom.webp" alt="Placeholder painting: a watercolor garden of coral peonies and purple hydrangeas" />
+            <span class="badge">Placeholder painting</span>
+          </div>
+          <div class="art-body">
+            <h3>Garden in Bloom</h3>
+            <p class="art-meta">Watercolor</p>
+            <p class="art-note">Bright florals in full bloom.</p>
+          </div>
+        </article>
+
+        <article class="art-card">
+          <div class="art-media">
+            <img src="assets/city-morning.webp" alt="Placeholder painting: a New York brownstone street in morning light with trees and warm windows" />
+            <span class="badge">Placeholder painting</span>
+          </div>
+          <div class="art-body">
+            <h3>Morning on the Block</h3>
+            <p class="art-meta">Acrylic on canvas</p>
+            <p class="art-note">A New York street in morning light.</p>
+          </div>
+        </article>
+
+        <article class="art-card">
+          <div class="art-media portrait">
+            <img src="assets/still-life.webp" alt="Placeholder painting: a still life of sunflowers in a blue vase with lemons on a wooden table by a window" />
+            <span class="badge">Placeholder painting</span>
+          </div>
+          <div class="art-body">
+            <h3>Sunflowers &amp; Lemons</h3>
+            <p class="art-meta">Oil on canvas</p>
+            <p class="art-note">A still life by the window.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About the Artist</h2>
+    <div class="about-card">
+      <h3>Joan Dworkin</h3>
+      <p class="placeholder-text"><em>Joan Dworkin is an artist living in New York City.</em></p>
+      <p class="placeholder-text">Her full story — when she started painting, the subjects she loves most, and the work she is proudest of — will appear here.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong style="color:var(--ink)">Joan Dworkin</strong> · Art Portfolio</span>
+    <span>New York City</span>
+  </div>
+</footer>
+
+</body>
+</html>
