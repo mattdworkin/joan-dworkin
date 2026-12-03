@@ -55,37 +55,63 @@
   a{color:var(--accent)}
   :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
   .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-  .hero{padding:56px 0 8px}
-  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
-  .eyebrow{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
-  .hero h1{font-size:clamp(52px,9vw,88px);margin:0 0 8px;letter-spacing:-.01em}
-  .hero .tagline{font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:clamp(24px,3.4vw,32px);color:var(--muted);margin:0 0 20px}
-  .hero .lede{font-size:20px;max-width:560px;margin:0 0 26px}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:13px 22px;font-weight:700;font-size:18px;text-decoration:none;border:2px solid transparent;min-height:52px}
+
+  /* Modest header — name kept intentionally small per Joan's request */
+  .site-header{padding:34px 0 6px;border-bottom:1px solid var(--line)}
+  .site-header-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:22px}
+  .eyebrow{font-size:13.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+  .site-header h1{font-size:clamp(32px,4.5vw,42px);margin:0;letter-spacing:0;font-weight:600}
+  .site-header .tagline{font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:21px;color:var(--muted);margin:4px 0 0}
+  .site-header .lede{font-size:17.5px;color:var(--muted);max-width:520px;margin:0;line-height:1.5}
+  .header-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:10px 18px;font-weight:700;font-size:16.5px;text-decoration:none;border:2px solid transparent;min-height:46px}
   .btn-primary{background:var(--accent);color:var(--accent-ink)}
   .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-  .portrait-frame{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow)}
-  .portrait-placeholder{aspect-ratio:4/5;border-radius:14px;background:var(--surface-2);border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px}
-  .monogram{width:96px;height:96px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-family:"EB Garamond",serif;font-size:38px;font-weight:700}
-  .portrait-placeholder strong{font-size:19px}
-  .portrait-placeholder span{color:var(--muted);font-size:16px;max-width:260px}
-  .caption{font-size:15px;color:var(--muted);text-align:center;margin:12px 4px 2px}
-  .section{padding:48px 0 8px}
+
+  .section{padding:40px 0 8px}
   .section-head{margin-bottom:8px}
-  .section h2{font-size:clamp(36px,5vw,48px);margin:0}
-  .section .intro{color:var(--muted);max-width:680px;margin:8px 0 0;font-size:18.5px}
-  .wall{background:var(--wall);border:1px solid var(--line);border-radius:24px;padding:22px;margin-top:18px}
-  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  .art-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-  .art-media{position:relative;background:var(--surface-2)}
-  .art-media img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:3/2}
-  .art-media.portrait img{aspect-ratio:4/3}
-  .badge{position:absolute;top:12px;left:12px;background:rgba(20,17,12,.86);color:#FFF8EC;font-size:13.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
-  .art-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
-  .art-body h3{font-size:27px;margin:0}
-  .art-meta{color:var(--muted);font-size:16.5px;margin:0}
-  .art-note{font-size:16.5px;margin:4px 0 0;color:var(--muted)}
+  .section h2{font-size:clamp(30px,4vw,38px);margin:0}
+  .section .intro{color:var(--muted);max-width:680px;margin:8px 0 0;font-size:17.5px}
+  .wall{background:var(--wall);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:18px}
+
+  /* Thumbnail gallery — 4 across on desktop */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .thumb{
+    appearance:none;text-align:left;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;box-shadow:var(--shadow);padding:0;cursor:pointer;
+    display:flex;flex-direction:column;font:inherit;color:inherit;width:100%;
+  }
+  .thumb:hover{border-color:var(--accent)}
+  .thumb-media{position:relative;background:var(--surface-2);display:block}
+  .thumb-media img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}
+  .badge{position:absolute;top:8px;left:8px;background:rgba(20,17,12,.86);color:#FFF8EC;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 8px;border-radius:999px}
+  .thumb-body{padding:12px 14px 14px;display:block}
+  .thumb-body strong{font-family:"EB Garamond",Georgia,serif;font-size:20px;line-height:1.15;display:block;font-weight:600}
+  .thumb-meta{color:var(--muted);font-size:14.5px;display:block;margin-top:2px}
+  .thumb-hint{color:var(--accent);font-size:13.5px;font-weight:700;display:block;margin-top:6px}
+  .gallery-note{color:var(--muted);font-size:15.5px;margin:14px 2px 0}
+
+  /* Wall arrangement — group of paintings hung together, lower on the page */
+  .wall-scene{
+    margin-top:18px;border:1px solid var(--line);border-radius:24px;overflow:hidden;
+    background:linear-gradient(to bottom, var(--surface-2) 0%, var(--surface-2) 78%, #E9DFC9 78%, #DDD0B2 100%);
+    padding:36px 28px 44px;position:relative;
+  }
+  @media (prefers-color-scheme: dark){
+    .wall-scene{background:linear-gradient(to bottom, var(--surface-2) 0%, var(--surface-2) 78%, #2E2A22 78%, #25211B 100%)}
+  }
+  .wall-scene::before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:var(--line);opacity:.7}
+  .wall-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;align-items:start;max-width:900px;margin:6px auto 0}
+  .hang{background:#FFFEFA;padding:8px 8px 10px;border:6px solid #6B4A2F;box-shadow:0 14px 24px rgba(33,29,23,.22);border-radius:2px}
+  @media (prefers-color-scheme: dark){ .hang{background:#F7F2E6;border-color:#8A6A48} }
+  .hang img{width:100%;height:100%;object-fit:cover;display:block}
+  .hang figcaption{font-size:12.5px;color:#625A4E;text-align:center;padding-top:6px;font-family:"EB Garamond",Georgia,serif;font-style:italic}
+  .hang-1{grid-column:1 / span 5} .hang-1 img{aspect-ratio:3/2}
+  .hang-2{grid-column:6 / span 3;margin-top:26px} .hang-2 img{aspect-ratio:4/3}
+  .hang-3{grid-column:9 / span 4;margin-top:10px} .hang-3 img{aspect-ratio:3/2}
+  .hang-4{grid-column:5 / span 4;margin-top:2px} .hang-4 img{aspect-ratio:4/3}
+  .wall-caption{max-width:680px;margin:16px auto 0;text-align:center;color:var(--muted);font-size:16px}
+
   .about-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-top:18px;max-width:760px}
   .about-card h3{font-size:26px;margin:0 0 10px}
   .about-card p{font-size:18px;margin:0 0 14px}
@@ -94,11 +120,39 @@
   .placeholder-text em{color:var(--ink)}
   footer{padding:48px 0 54px;color:var(--muted);font-size:16px}
   footer .wrap{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  @media (max-width:860px){
-    .hero-grid{grid-template-columns:1fr}
-    .gallery{grid-template-columns:1fr}
-    .portrait-frame{max-width:420px}
-    .wall{padding:14px}
+
+  /* Lightbox */
+  .lightbox{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+  .lightbox[aria-hidden="false"]{display:flex}
+  .lightbox-backdrop{position:absolute;inset:0;background:rgba(18,15,11,.88);border:0;width:100%;cursor:pointer}
+  .lightbox-panel{position:relative;background:var(--surface);border-radius:18px;max-width:860px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.4);padding:16px}
+  .lightbox-panel img{width:100%;height:auto;max-height:68vh;object-fit:contain;display:block;background:var(--surface-2);border-radius:10px}
+  .lightbox-caption{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:14px 4px 4px}
+  .lightbox-caption h3{font-size:28px;margin:0}
+  .lightbox-caption p{margin:2px 0 0;color:var(--muted);font-size:16px}
+  .lightbox-close{
+    flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font-size:26px;line-height:1;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .lightbox-close:hover{background:var(--accent-soft)}
+  .lightbox-topbar{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 12px}
+  .lightbox-topbar span{font-size:13.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  body.no-scroll{overflow:hidden}
+
+  @media (max-width:960px){
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .wall-grid{gap:12px}
+    .hang-1{grid-column:1 / span 7} .hang-2{grid-column:8 / span 5}
+    .hang-3{grid-column:1 / span 6} .hang-4{grid-column:7 / span 6}
+  }
+  @media (max-width:560px){
+    .gallery{grid-template-columns:repeat(2,1fr);gap:12px}
+    .thumb-body{padding:10px 11px 12px}
+    .thumb-body strong{font-size:17px}
+    .wall{padding:12px}
+    .wall-scene{padding:26px 14px 32px}
+    .site-header-inner{align-items:flex-start;flex-direction:column}
     body{font-size:18.5px}
   }
   @media (prefers-reduced-motion: reduce){
@@ -109,26 +163,18 @@
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap hero-grid">
+<header class="site-header">
+  <div class="wrap site-header-inner">
     <div>
       <p class="eyebrow">Artist Portfolio · New York City</p>
       <h1>Joan Dworkin</h1>
       <p class="tagline">Paintings</p>
-      <p class="lede">A collection of paintings — landscapes, gardens, city scenes, and still lifes.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#gallery">See the paintings ↓</a>
+      <div class="header-nav">
+        <a class="btn btn-primary" href="#gallery">See the paintings</a>
         <a class="btn btn-ghost" href="#about">About the artist</a>
       </div>
     </div>
-    <figure class="portrait-frame" style="margin:0">
-      <div class="portrait-placeholder">
-        <div class="monogram" aria-hidden="true">JD</div>
-        <strong>Joan Dworkin</strong>
-        <span>New York City</span>
-      </div>
-      <figcaption class="caption">Portrait coming soon</figcaption>
-    </figure>
+    <p class="lede">A collection of paintings — landscapes, gardens, city scenes, and still lifes.</p>
   </div>
 </header>
 
@@ -137,62 +183,92 @@
   <section class="section" id="gallery" aria-labelledby="gallery-h">
     <div class="section-head">
       <h2 id="gallery-h">The Gallery</h2>
-      <p class="intro">Selected works. The paintings shown here are placeholders while Joan's original works are being photographed for the site.</p>
+      <p class="intro">Selected works, shown small below. Select any painting to see it larger. The paintings shown here are placeholders while Joan's original works are being photographed for the site.</p>
     </div>
 
     <div class="wall">
-      <div class="gallery">
+      <div class="gallery" id="galleryGrid">
 
-        <article class="art-card">
-          <div class="art-media">
+        <button type="button" class="thumb" data-title="Coastal Light" data-meta="Oil on canvas — A calm seascape at golden hour." data-full="assets/coastal-light.webp" data-alt="Placeholder painting: an impressionist coastal shoreline at golden hour with soft waves and a peach sky" aria-haspopup="dialog">
+          <span class="thumb-media">
             <img src="assets/coastal-light.webp" alt="Placeholder painting: an impressionist coastal shoreline at golden hour with soft waves and a peach sky" />
-            <span class="badge">Placeholder painting</span>
-          </div>
-          <div class="art-body">
-            <h3>Coastal Light</h3>
-            <p class="art-meta">Oil on canvas</p>
-            <p class="art-note">A calm seascape at golden hour.</p>
-          </div>
-        </article>
+            <span class="badge">Placeholder</span>
+          </span>
+          <span class="thumb-body">
+            <strong>Coastal Light</strong>
+            <span class="thumb-meta">Oil on canvas</span>
+            <span class="thumb-hint">Click to enlarge →</span>
+          </span>
+        </button>
 
-        <article class="art-card">
-          <div class="art-media">
+        <button type="button" class="thumb" data-title="Garden in Bloom" data-meta="Watercolor — Bright florals in full bloom." data-full="assets/garden-bloom.webp" data-alt="Placeholder painting: a watercolor garden of coral peonies and purple hydrangeas" aria-haspopup="dialog">
+          <span class="thumb-media">
             <img src="assets/garden-bloom.webp" alt="Placeholder painting: a watercolor garden of coral peonies and purple hydrangeas" />
-            <span class="badge">Placeholder painting</span>
-          </div>
-          <div class="art-body">
-            <h3>Garden in Bloom</h3>
-            <p class="art-meta">Watercolor</p>
-            <p class="art-note">Bright florals in full bloom.</p>
-          </div>
-        </article>
+            <span class="badge">Placeholder</span>
+          </span>
+          <span class="thumb-body">
+            <strong>Garden in Bloom</strong>
+            <span class="thumb-meta">Watercolor</span>
+            <span class="thumb-hint">Click to enlarge →</span>
+          </span>
+        </button>
 
-        <article class="art-card">
-          <div class="art-media">
+        <button type="button" class="thumb" data-title="Morning on the Block" data-meta="Acrylic on canvas — A New York street in morning light." data-full="assets/city-morning.webp" data-alt="Placeholder painting: a New York brownstone street in morning light with trees and warm windows" aria-haspopup="dialog">
+          <span class="thumb-media">
             <img src="assets/city-morning.webp" alt="Placeholder painting: a New York brownstone street in morning light with trees and warm windows" />
-            <span class="badge">Placeholder painting</span>
-          </div>
-          <div class="art-body">
-            <h3>Morning on the Block</h3>
-            <p class="art-meta">Acrylic on canvas</p>
-            <p class="art-note">A New York street in morning light.</p>
-          </div>
-        </article>
+            <span class="badge">Placeholder</span>
+          </span>
+          <span class="thumb-body">
+            <strong>Morning on the Block</strong>
+            <span class="thumb-meta">Acrylic on canvas</span>
+            <span class="thumb-hint">Click to enlarge →</span>
+          </span>
+        </button>
 
-        <article class="art-card">
-          <div class="art-media portrait">
+        <button type="button" class="thumb" data-title="Sunflowers &amp; Lemons" data-meta="Oil on canvas — A still life by the window." data-full="assets/still-life.webp" data-alt="Placeholder painting: a still life of sunflowers in a blue vase with lemons on a wooden table by a window" aria-haspopup="dialog">
+          <span class="thumb-media">
             <img src="assets/still-life.webp" alt="Placeholder painting: a still life of sunflowers in a blue vase with lemons on a wooden table by a window" />
-            <span class="badge">Placeholder painting</span>
-          </div>
-          <div class="art-body">
-            <h3>Sunflowers &amp; Lemons</h3>
-            <p class="art-meta">Oil on canvas</p>
-            <p class="art-note">A still life by the window.</p>
-          </div>
-        </article>
+            <span class="badge">Placeholder</span>
+          </span>
+          <span class="thumb-body">
+            <strong>Sunflowers &amp; Lemons</strong>
+            <span class="thumb-meta">Oil on canvas</span>
+            <span class="thumb-hint">Click to enlarge →</span>
+          </span>
+        </button>
 
       </div>
+      <p class="gallery-note">Tip: you can also use the Tab key to move between paintings and press Enter to enlarge one.</p>
     </div>
+  </section>
+
+  <section class="section" id="on-the-wall" aria-labelledby="wall-h">
+    <div class="section-head">
+      <h2 id="wall-h">On the Wall</h2>
+      <p class="intro">How the paintings look hung together as a group — a glimpse of them side by side, as they might appear in a room or a small show.</p>
+    </div>
+
+    <div class="wall-scene" role="img" aria-label="A group of Joan Dworkin's placeholder paintings hung together on a gallery wall in wooden frames">
+      <div class="wall-grid" aria-hidden="true">
+        <figure class="hang hang-1" style="margin:0">
+          <img src="assets/coastal-light.webp" alt="" />
+          <figcaption>Coastal Light</figcaption>
+        </figure>
+        <figure class="hang hang-2" style="margin:0">
+          <img src="assets/garden-bloom.webp" alt="" />
+          <figcaption>Garden in Bloom</figcaption>
+        </figure>
+        <figure class="hang hang-3" style="margin:0">
+          <img src="assets/city-morning.webp" alt="" />
+          <figcaption>Morning on the Block</figcaption>
+        </figure>
+        <figure class="hang hang-4" style="margin:0">
+          <img src="assets/still-life.webp" alt="" />
+          <figcaption>Sunflowers &amp; Lemons</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="wall-caption">A grouped hanging of the four placeholder paintings. Joan's original works will take their place here once they are photographed.</p>
   </section>
 
   <section class="section" id="about" aria-labelledby="about-h">
@@ -212,6 +288,81 @@
     <span>New York City</span>
   </div>
 </footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxTitle">
+  <button type="button" class="lightbox-backdrop" id="lightboxBackdrop" aria-label="Close enlarged painting"></button>
+  <div class="lightbox-panel">
+    <div class="lightbox-topbar">
+      <span>Enlarged view</span>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    </div>
+    <img id="lightboxImg" src="assets/coastal-light.webp" alt="" />
+    <div class="lightbox-caption">
+      <div>
+        <h3 id="lightboxTitle">Painting</h3>
+        <p id="lightboxMeta"></p>
+      </div>
+      <button type="button" class="btn btn-ghost" id="lightboxClose2">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var lightbox = document.getElementById('lightbox');
+  var img = document.getElementById('lightboxImg');
+  var titleEl = document.getElementById('lightboxTitle');
+  var metaEl = document.getElementById('lightboxMeta');
+  var closeBtn = document.getElementById('lightboxClose');
+  var closeBtn2 = document.getElementById('lightboxClose2');
+  var backdrop = document.getElementById('lightboxBackdrop');
+  var lastFocused = null;
+
+  function openLightbox(btn){
+    lastFocused = btn;
+    img.src = btn.getAttribute('data-full');
+    img.alt = btn.getAttribute('data-alt') || '';
+    // Decode HTML entities in title (e.g. &amp;)
+    var t = document.createElement('textarea');
+    t.innerHTML = btn.getAttribute('data-title') || '';
+    titleEl.textContent = t.value;
+    metaEl.textContent = btn.getAttribute('data-meta') || '';
+    lightbox.setAttribute('aria-hidden','false');
+    document.body.classList.add('no-scroll');
+    closeBtn.focus();
+  }
+  function closeLightbox(){
+    lightbox.setAttribute('aria-hidden','true');
+    document.body.classList.remove('no-scroll');
+    if(lastFocused && typeof lastFocused.focus === 'function'){ lastFocused.focus(); }
+  }
+
+  var thumbs = document.querySelectorAll('.thumb');
+  for(var i=0;i<thumbs.length;i++){
+    thumbs[i].addEventListener('click', function(){ openLightbox(this); });
+  }
+  closeBtn.addEventListener('click', closeLightbox);
+  closeBtn2.addEventListener('click', closeLightbox);
+  backdrop.addEventListener('click', closeLightbox);
+
+  document.addEventListener('keydown', function(e){
+    if(lightbox.getAttribute('aria-hidden') === 'false'){
+      if(e.key === 'Escape'){ closeLightbox(); }
+      if(e.key === 'Tab'){
+        // Keep focus inside the lightbox: cycle between the two close buttons
+        var focusables = [closeBtn, closeBtn2];
+        var idx = focusables.indexOf(document.activeElement);
+        if(e.shiftKey){
+          if(idx <= 0){ e.preventDefault(); focusables[focusables.length-1].focus(); }
+        } else {
+          if(idx === focusables.length-1 || idx === -1){ e.preventDefault(); focusables[0].focus(); }
+        }
+      }
+    }
+  });
+})();
+</script>
 
 </body>
 </html>

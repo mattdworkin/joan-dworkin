@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Joan Dworkin — Paintings (Format B)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f1e7;
+        --surface: #fffdf8;
+        --ink: #2c241b;
+        --ink-soft: #6d5f4e;
+        --line: #ddd2bf;
+        --accent: #9a6a35;
+        --mat: #fffdf8;
+        --frame: #4a3826;
+        --wall: #e9dfca;
+        --wall-shadow: rgba(74, 56, 38, 0.28);
+        --floor: #c9b28c;
+        --tag-bg: #efe6d3;
+        --shadow: 0 10px 30px rgba(60, 44, 24, 0.14);
+        --lb-bg: rgba(24, 18, 12, 0.94);
+        --lb-ink: #f3ecdd;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1d1812;
+          --surface: #262019;
+          --ink: #ece2d0;
+          --ink-soft: #b3a48c;
+          --line: #453a2c;
+          --accent: #c99a5b;
+          --mat: #efe8da;
+          --frame: #17110b;
+          --wall: #2e2619;
+          --wall-shadow: rgba(0, 0, 0, 0.55);
+          --floor: #171208;
+          --tag-bg: #37301f;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+      }
+      img { display: block; max-width: 100%; }
+      button { font: inherit; cursor: pointer; }
+
+      .wrap {
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* ---------- Quiet header: name kept small, paintings lead ---------- */
+      header.site {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding: 22px 0 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .artist-name {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin: 0;
+      }
+      .artist-name span {
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        color: var(--ink-soft);
+        text-transform: none;
+        font-style: italic;
+        font-size: 18px;
+        margin-left: 10px;
+      }
+      .format-note {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin: 0;
+      }
+
+      /* ---------- Gallery grid ---------- */
+      .gallery-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin: 30px 0 6px;
+      }
+      h2.section-title {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 30px;
+        font-weight: 500;
+        margin: 0;
+      }
+      .hint {
+        font-size: 14.5px;
+        color: var(--ink-soft);
+        margin: 0;
+      }
+      .placeholder-note {
+        font-size: 14.5px;
+        color: var(--ink-soft);
+        background: var(--tag-bg);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 10px 14px;
+        margin: 14px 0 26px;
+      }
+      .placeholder-note strong { color: var(--ink); font-weight: 600; }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+        gap: 30px 26px;
+        padding-bottom: 8px;
+      }
+      .card {
+        margin: 0;
+        background: none;
+        border: 0;
+        padding: 0;
+        text-align: left;
+        width: 100%;
+      }
+      .card .frame {
+        background: var(--mat);
+        padding: 10px;
+        border: 1px solid var(--frame);
+        box-shadow: var(--shadow);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .card:hover .frame, .card:focus-visible .frame {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 38px rgba(60, 44, 24, 0.22);
+      }
+      .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+      .card img { width: 100%; height: auto; }
+      .card figcaption { padding-top: 12px; }
+      .card .title {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 21px;
+        font-weight: 600;
+        line-height: 1.2;
+        display: block;
+      }
+      .card .medium {
+        font-size: 14px;
+        color: var(--ink-soft);
+        display: block;
+        margin-top: 2px;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        background: var(--tag-bg);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 2px 9px;
+        margin-top: 8px;
+      }
+
+      /* ---------- On the wall ---------- */
+      .wall-section { margin: 72px 0 0; }
+      .wall-section .section-title { margin-bottom: 6px; }
+      .wall-caption {
+        font-size: 15.5px;
+        color: var(--ink-soft);
+        margin: 0 0 20px;
+        max-width: 60ch;
+      }
+      .room {
+        position: relative;
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        background:
+          linear-gradient(to bottom, var(--wall) 0%, var(--wall) 84%, var(--floor) 84.2%, var(--floor) 100%);
+        aspect-ratio: 16 / 8.4;
+      }
+      .room::after { /* baseboard */
+        content: "";
+        position: absolute;
+        left: 0; right: 0;
+        top: 82.6%;
+        height: 1.6%;
+        background: rgba(255, 252, 244, 0.5);
+        box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+      }
+      @media (prefers-color-scheme: dark) {
+        .room::after { background: rgba(255, 244, 220, 0.14); }
+      }
+      .hanging {
+        position: absolute;
+        background: var(--mat);
+        padding: 1.1%;
+        border: 1px solid var(--frame);
+        box-shadow: 6px 10px 18px var(--wall-shadow);
+      }
+      .hanging img { width: 100%; height: 100%; object-fit: cover; }
+      .hanging.gilt { border-color: #8a6a2f; border-width: 2px; }
+      .hanging.dark { border-color: #241a10; border-width: 2px; }
+      /* Salon-style arrangement: one large anchor, portrait to the right,
+         two smaller works filling the middle. */
+      .hang-coastal  { left: 4%;  top: 13%; width: 37%; aspect-ratio: 3 / 2; }
+      .hang-garden   { left: 45%; top: 9%;  width: 25%; aspect-ratio: 3 / 2; }
+      .hang-morning  { left: 45%; top: 47%; width: 25%; aspect-ratio: 3 / 2; }
+      .hang-sun      { left: 74.5%; top: 11%; width: 20%; aspect-ratio: 2 / 3; }
+
+      /* ---------- About ---------- */
+      .about {
+        margin: 76px 0 0;
+        padding: 34px 0 8px;
+        border-top: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 8px 44px;
+      }
+      .about h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 28px;
+        font-weight: 500;
+        margin: 0;
+      }
+      .about p {
+        margin: 0 0 14px;
+        max-width: 62ch;
+        font-size: 16.5px;
+      }
+      .about p:last-child { margin-bottom: 0; }
+      @media (max-width: 640px) {
+        .about { grid-template-columns: 1fr; }
+      }
+
+      footer.site {
+        margin-top: 64px;
+        border-top: 1px solid var(--line);
+        padding: 20px 0 34px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+      }
+      footer.site p { margin: 0; }
+
+      /* ---------- Lightbox ---------- */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: var(--lb-bg);
+        color: var(--lb-ink);
+        display: none;
+        flex-direction: column;
+      }
+      .lightbox.open { display: flex; }
+      .lb-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+      }
+      .lb-count { font-size: 14px; letter-spacing: 0.08em; opacity: 0.75; }
+      .lb-btn {
+        background: rgba(255, 250, 238, 0.1);
+        color: var(--lb-ink);
+        border: 1px solid rgba(255, 250, 238, 0.35);
+        border-radius: 999px;
+        min-width: 46px;
+        min-height: 46px;
+        padding: 8px 16px;
+        font-size: 15px;
+        line-height: 1;
+      }
+      .lb-btn:hover { background: rgba(255, 250, 238, 0.22); }
+      .lb-stage {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 4px 10px;
+        min-height: 0;
+      }
+      .lb-figure { margin: 0; text-align: center; max-height: 100%; }
+      .lb-figure .frame {
+        background: var(--mat);
+        padding: 12px;
+        border: 1px solid #17110b;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        display: inline-block;
+        max-width: min(78vw, 880px);
+      }
+      .lb-figure img {
+        max-width: 100%;
+        max-height: 62vh;
+        width: auto;
+        height: auto;
+        margin: 0 auto;
+      }
+      .lb-caption { padding: 16px 12px 22px; text-align: center; }
+      .lb-caption .t {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 27px;
+        font-weight: 600;
+        display: block;
+        line-height: 1.15;
+      }
+      .lb-caption .m { font-size: 15px; opacity: 0.8; display: block; margin-top: 3px; }
+      .lb-caption .p { font-size: 12.5px; letter-spacing: 0.09em; text-transform: uppercase; opacity: 0.6; display: block; margin-top: 7px; }
+      .lb-nav { flex: 0 0 auto; font-size: 22px; padding: 8px 13px; }
+      @media (max-width: 560px) {
+        .lb-figure .frame { max-width: 92vw; padding: 8px; }
+        .lb-nav { position: absolute; bottom: 118px; }
+        .lb-nav.prev { left: 8px; }
+        .lb-nav.next { right: 8px; }
+        .lb-stage { position: relative; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site">
+        <h1 class="artist-name">Joan Dworkin <span>paintings</span></h1>
+        <p class="format-note">Alternate layout · Format B</p>
+      </header>
+
+      <main>
+        <!-- Paintings first: a clean grid of smaller thumbnails -->
+        <section aria-labelledby="gallery-title">
+          <div class="gallery-head">
+            <h2 class="section-title" id="gallery-title">Selected Paintings</h2>
+            <p class="hint">Tap or click any painting to see it larger.</p>
+          </div>
+          <p class="placeholder-note">
+            <strong>Please note:</strong> the four paintings shown here are
+            <strong>placeholder paintings</strong>, standing in for Joan&rsquo;s own work
+            while the layout is being decided. Her paintings will take their place once the
+            format is chosen.
+          </p>
+
+          <div class="grid" id="grid"><!-- cards injected by script --></div>
+        </section>
+
+        <!-- The group of paintings on a wall, partway down the page -->
+        <section class="wall-section" aria-labelledby="wall-title">
+          <h2 class="section-title" id="wall-title">Hung Together</h2>
+          <p class="wall-caption">
+            The same four paintings, arranged as a group on a wall &mdash; a way to picture
+            how they sit alongside one another in a room.
+          </p>
+          <div class="room" role="img" aria-label="The four placeholder paintings hung together as a group on a warm gallery wall: Coastal Light large on the left, Garden in Bloom and Morning on the Block stacked in the middle, and the tall Sunflowers and Lemons on the right.">
+            <figure class="hanging hang-coastal">
+              <img src="../assets/coastal-light.webp" alt="" />
+            </figure>
+            <figure class="hanging gilt hang-garden">
+              <img src="../assets/garden-bloom.webp" alt="" />
+            </figure>
+            <figure class="hanging dark hang-morning">
+              <img src="../assets/city-morning.webp" alt="" />
+            </figure>
+            <figure class="hanging gilt hang-sun">
+              <img src="../assets/still-life.webp" alt="" />
+            </figure>
+          </div>
+        </section>
+
+        <!-- About the Artist, at the end -->
+        <section class="about" aria-labelledby="about-title">
+          <h2 id="about-title">About the Artist</h2>
+          <div>
+            <p>
+              <em>Placeholder text.</em> This space is held for a short note about Joan and
+              her painting, in her own words &mdash; it will be added once the layout is
+              settled, along with her paintings in place of the placeholders above.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site">
+        <p>Joan Dworkin &middot; Paintings</p>
+        <p>Format B &mdash; an alternate layout for comparison. Paintings shown are placeholders.</p>
+      </footer>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged painting">
+      <div class="lb-top">
+        <span class="lb-count" id="lbCount"></span>
+        <button class="lb-btn" id="lbClose" type="button" aria-label="Close enlarged view">Close &times;</button>
+      </div>
+      <div class="lb-stage">
+        <button class="lb-btn lb-nav prev" id="lbPrev" type="button" aria-label="Previous painting">&#8249;</button>
+        <figure class="lb-figure">
+          <span class="frame"><img id="lbImg" src="../assets/coastal-light.webp" alt="" /></span>
+          <figcaption class="lb-caption">
+            <span class="t" id="lbTitle"></span>
+            <span class="m" id="lbMedium"></span>
+            <span class="p">Placeholder painting</span>
+          </figcaption>
+        </figure>
+        <button class="lb-btn lb-nav next" id="lbNext" type="button" aria-label="Next painting">&#8250;</button>
+      </div>
+    </div>
+
+    <script>
+      var PAINTINGS = [
+        {
+          title: "Coastal Light",
+          medium: "Oil on canvas",
+          src: "../assets/coastal-light.webp",
+          alt: "Coastal Light, placeholder painting: an impressionist coastal scene with waves, rocks, and a distant lighthouse under a golden sky"
+        },
+        {
+          title: "Garden in Bloom",
+          medium: "Watercolor on paper",
+          src: "../assets/garden-bloom.webp",
+          alt: "Garden in Bloom, placeholder painting: a watercolor garden with hollyhocks, roses, and lavender along a stone path"
+        },
+        {
+          title: "Morning on the Block",
+          medium: "Oil on canvas",
+          src: "../assets/city-morning.webp",
+          alt: "Morning on the Block, placeholder painting: a New York brownstone street with stoops and young trees in early light"
+        },
+        {
+          title: "Sunflowers & Lemons",
+          medium: "Oil on canvas",
+          src: "../assets/still-life.webp",
+          alt: "Sunflowers and Lemons, placeholder painting: a still life of sunflowers in a vase beside a bowl of lemons"
+        }
+      ];
+
+      var grid = document.getElementById("grid");
+      PAINTINGS.forEach(function (p, i) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "card";
+        btn.setAttribute("aria-haspopup", "dialog");
+        btn.setAttribute("aria-label", "Enlarge " + p.title);
+        btn.innerHTML =
+          '<figure style="margin:0">' +
+            '<span class="frame" style="display:block"><img src="' + p.src + '" alt="' + p.alt + '" loading="lazy" /></span>' +
+            '<figcaption>' +
+              '<span class="title"></span>' +
+              '<span class="medium"></span>' +
+              '<span class="tag">Placeholder painting</span>' +
+            '</figcaption>' +
+          '</figure>';
+        btn.querySelector(".title").textContent = p.title;
+        btn.querySelector(".medium").textContent = p.medium;
+        btn.addEventListener("click", function () { openLightbox(i); });
+        grid.appendChild(btn);
+      });
+
+      var lightbox = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lbImg");
+      var lbTitle = document.getElementById("lbTitle");
+      var lbMedium = document.getElementById("lbMedium");
+      var lbCount = document.getElementById("lbCount");
+      var lbClose = document.getElementById("lbClose");
+      var current = 0;
+      var lastFocus = null;
+
+      function show(i) {
+        current = (i + PAINTINGS.length) % PAINTINGS.length;
+        var p = PAINTINGS[current];
+        lbImg.src = p.src;
+        lbImg.alt = p.alt;
+        lbTitle.textContent = p.title;
+        lbMedium.textContent = p.medium;
+        lbCount.textContent = (current + 1) + " of " + PAINTINGS.length;
+      }
+      function openLightbox(i) {
+        lastFocus = document.activeElement;
+        show(i);
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+        lbClose.focus();
+      }
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        document.body.style.overflow = "";
+        if (lastFocus) lastFocus.focus();
+      }
+      document.getElementById("lbPrev").addEventListener("click", function () { show(current - 1); });
+      document.getElementById("lbNext").addEventListener("click", function () { show(current + 1); });
+      lbClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") show(current - 1);
+        if (e.key === "ArrowRight") show(current + 1);
+      });
+      var touchX = null;
+      lightbox.addEventListener("touchstart", function (e) {
+        touchX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      lightbox.addEventListener("touchend", function (e) {
+        if (touchX === null) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 48) show(current + (dx < 0 ? 1 : -1));
+        touchX = null;
+      }, { passive: true });
+    </script>
+  </body>
+</html>
