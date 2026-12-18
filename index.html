@@ -216,6 +216,10 @@
   var closeBtn = document.getElementById('lightboxClose');
   var closeBtn2 = document.getElementById('lightboxClose2');
   var backdrop = document.getElementById('lightboxBackdrop');
+  var pageRegions = document.querySelectorAll('header, main, footer');
+  function setPageInert(on){
+    for(var i=0;i<pageRegions.length;i++){ pageRegions[i].inert = on; }
+  }
   var lastFocused = null;
 
   function openLightbox(btn){
@@ -227,13 +231,15 @@
     titleEl.textContent = t.value;
     metaEl.textContent = btn.getAttribute('data-meta') || '';
     lightbox.setAttribute('aria-hidden','false');
+    setPageInert(true);
     document.body.classList.add('no-scroll');
     closeBtn.focus();
   }
   function closeLightbox(){
+    setPageInert(false);
+    if(lastFocused && typeof lastFocused.focus === 'function'){ lastFocused.focus(); }
     lightbox.setAttribute('aria-hidden','true');
     document.body.classList.remove('no-scroll');
-    if(lastFocused && typeof lastFocused.focus === 'function'){ lastFocused.focus(); }
   }
 
   var thumbs = document.querySelectorAll('.thumb');
