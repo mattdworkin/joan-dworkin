@@ -222,9 +222,16 @@
   }
   var lastFocused = null;
 
+  // Hide the previous painting until the new one has loaded, so the
+  // enlarged view never shows the old image under the new caption.
+  img.addEventListener('load', function(){ img.style.visibility = 'visible'; });
+  img.addEventListener('error', function(){ img.style.visibility = 'visible'; });
+
   function openLightbox(btn){
     lastFocused = btn;
+    img.style.visibility = 'hidden';
     img.src = btn.getAttribute('data-full');
+    if(img.complete && img.naturalWidth > 0){ img.style.visibility = 'visible'; }
     img.alt = btn.getAttribute('data-alt') || '';
     var t = document.createElement('textarea');
     t.innerHTML = btn.getAttribute('data-title') || '';
