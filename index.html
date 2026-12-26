@@ -61,8 +61,11 @@
   footer{padding:30px 0 44px;color:var(--muted);font-size:15.5px;text-align:center}
 
   /* Lightbox */
-  .lightbox{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
-  .lightbox[aria-hidden="false"]{display:flex}
+  .lightbox{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+  /* The hidden attribute (not aria-hidden) removes the closed dialog
+     and its focusable buttons from layout, tab order, and the
+     accessibility tree at once. */
+  .lightbox[hidden]{display:none}
   .lightbox-backdrop{position:absolute;inset:0;background:rgba(18,15,11,.88);border:0;width:100%;cursor:pointer}
   .lightbox-panel{position:relative;background:var(--surface);border-radius:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.4);padding:16px}
   .lightbox-panel img{width:100%;height:auto;max-height:68vh;object-fit:contain;display:block;background:#FFFFFF;border-radius:10px}
@@ -195,7 +198,7 @@
 </footer>
 
 <!-- Lightbox -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxTitle" aria-describedby="lightboxMeta">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" hidden aria-labelledby="lightboxTitle" aria-describedby="lightboxMeta">
   <button type="button" class="lightbox-backdrop" id="lightboxBackdrop" tabindex="-1" aria-label="Close enlarged painting"></button>
   <div class="lightbox-panel">
     <div class="lightbox-topbar">
@@ -251,7 +254,7 @@
     t.innerHTML = btn.getAttribute('data-title') || '';
     titleEl.textContent = t.value;
     metaEl.textContent = btn.getAttribute('data-meta') || '';
-    lightbox.setAttribute('aria-hidden','false');
+    lightbox.hidden = false;
     setPageInert(true);
     document.body.classList.add('no-scroll');
     closeBtn.focus();
@@ -259,7 +262,7 @@
   function closeLightbox(){
     setPageInert(false);
     if(lastFocused && typeof lastFocused.focus === 'function'){ lastFocused.focus(); }
-    lightbox.setAttribute('aria-hidden','true');
+    lightbox.hidden = true;
     document.body.classList.remove('no-scroll');
   }
 
@@ -272,7 +275,7 @@
   backdrop.addEventListener('click', closeLightbox);
 
   document.addEventListener('keydown', function(e){
-    if(lightbox.getAttribute('aria-hidden') === 'false'){
+    if(!lightbox.hidden){
       if(e.key === 'Escape'){ closeLightbox(); }
       if(e.key === 'Tab'){
         var focusables = [closeBtn, closeBtn2];
